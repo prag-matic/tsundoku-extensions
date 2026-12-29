@@ -15,7 +15,7 @@ class GutenbergPlugin {
   constructor() {
     this.id = "gutenberg";
     this.name = "Project Gutenberg";
-    this.version = "1.0.1";
+    this.version = "1.0.2";
     this.site = BASE_SITE;
     this.lang = "Multi";
     this.icon = "https://www.gutenberg.org/gutenberg/favicon.ico";
@@ -129,9 +129,10 @@ class GutenbergPlugin {
       if (seen.has(path)) return;
       seen.add(path);
 
-      const title = entry.children("title").text().trim() || `eBook #${bookId}`;
-      const author = entry.children("content").text().trim();
-      const displayName = author ? `${title} — ${author}` : title;
+      const title = entry.children("title").text().replace(/\s+/g, " ").trim() || `eBook #${bookId}`;
+      const author =
+        entry.children("content").text().replace(/\s+/g, " ").trim() ||
+        entry.children("author").children("name").text().replace(/\s+/g, " ").trim();
 
       let cover = entry.children('link[rel="http://opds-spec.org/image"]').attr("href") || "";
       if (!cover || /^data:/i.test(cover)) {
@@ -144,7 +145,7 @@ class GutenbergPlugin {
         cover = `${BASE_SITE}${cover.replace(/^\/+/, "")}`;
       }
 
-      items.push({ name: displayName, path, cover });
+      items.push({ name: title, author: author || undefined, path, cover });
     });
 
     return items;
