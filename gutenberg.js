@@ -15,7 +15,7 @@ class GutenbergPlugin {
   constructor() {
     this.id = "gutenberg";
     this.name = "Project Gutenberg";
-    this.version = "1.0.0";
+    this.version = "1.0.1";
     this.site = BASE_SITE;
     this.lang = "Multi";
     this.icon = "https://www.gutenberg.org/gutenberg/favicon.ico";
@@ -133,11 +133,14 @@ class GutenbergPlugin {
       const author = entry.children("content").text().trim();
       const displayName = author ? `${title} — ${author}` : title;
 
-      let cover =
-        entry.children('link[rel="http://opds-spec.org/image"]').attr("href") ||
-        entry.children('link[rel="http://opds-spec.org/image/thumbnail"]').attr("href") ||
-        `https://www.gutenberg.org/cache/epub/${bookId}/pg${bookId}.cover.medium.jpg`;
-      if (cover && !/^https?:\/\//i.test(cover)) {
+      let cover = entry.children('link[rel="http://opds-spec.org/image"]').attr("href") || "";
+      if (!cover || /^data:/i.test(cover)) {
+        const thumb = entry.children('link[rel="http://opds-spec.org/image/thumbnail"]').attr("href") || "";
+        cover = thumb && !/^data:/i.test(thumb) ? thumb : "";
+      }
+      if (!cover) {
+        cover = `https://www.gutenberg.org/cache/epub/${bookId}/pg${bookId}.cover.medium.jpg`;
+      } else if (!/^https?:\/\//i.test(cover)) {
         cover = `${BASE_SITE}${cover.replace(/^\/+/, "")}`;
       }
 

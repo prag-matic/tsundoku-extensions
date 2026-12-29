@@ -12,11 +12,11 @@
     {
         "id":  "gutenberg",
         "name":  "Project Gutenberg",
-        "version":  "1.0.0",
+        "version":  "1.0.1",
         "lang":  "Multi",
         "site":  "https://www.gutenberg.org/",
         "url":  "https://raw.githubusercontent.com/prag-matic/tsundoku-extensions/main/gutenberg.js",
         "iconUrl":  "https://www.gutenberg.org/gutenberg/favicon.ico",
-        "sha256":  "f976af35bd17683936274eea23dd07100615bda8fd549f001769bb8dc95c2dba"
+        "sha256":  "50c7d47ecbb8b405ec88d0363a705ede85f14284798853c82825b86a3be2c4d2"
     }
 ]
