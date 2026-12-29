@@ -8,5 +8,15 @@
         "url":  "https://raw.githubusercontent.com/prag-matic/honami-extensions/main/novelphoenix.js",
         "iconUrl":  "https://raw.githubusercontent.com/lnreader/lnreader-plugins/plugins/v3.0.0/public/static/multisrc/novelfire/novelphoenix/icon.png",
         "sha256":  "00d8974d5f2d06cea3128bebea36ecc6dbbc68321250097d3ea90a3cc52b049f"
+    },
+    {
+        "id":  "gutenberg",
+        "name":  "Project Gutenberg",
+        "version":  "1.0.0",
+        "lang":  "Multi",
+        "site":  "https://www.gutenberg.org/",
+        "url":  "https://raw.githubusercontent.com/prag-matic/tsundoku-extensions/main/gutenberg.js",
+        "iconUrl":  "https://www.gutenberg.org/gutenberg/favicon.ico",
+        "sha256":  "f976af35bd17683936274eea23dd07100615bda8fd549f001769bb8dc95c2dba"
     }
 ]
